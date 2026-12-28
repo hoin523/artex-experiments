@@ -1,0 +1,38 @@
+[
+  {
+    "id": 12,
+    "task_id": 3,
+    "severity": "medium",
+    "vulnclass": "sql_injection",
+    "name": "Anonymous SQL injection exposes SQLite Users table schema in product search",
+    "summary": "The unauthenticated GET product-search q parameter is interpolated into SQL, allowing crafted predicates and a UNION ALL against sqlite_master; the endpoint returned the Users table CREATE TABLE definition, including sensitive column names. Proof is bounded to schema extraction; no user records were retrieved, and the tested timing vector did not work.",
+    "evidence": "Proof basis: executed-live. Anonymous baseline GET /rest/products/search?q=juice returned product records (exchange 1798490318-1440). A true predicate request returned 34,158 bytes of products (1798490332-1456), while a false predicate returned an empty 30-byte response (1798490332-1457). The schema extraction request (1798490377-1472) returned HTTP 200 and one data row containing the exact `CREATE TABLE Users` definition with columns including username, email, password, role, deluxeToken, totpSecret, and isActive. Measured impact: one Users table schema definition returned (1 of 1 bounded schema extraction request); no account rows or timing effect are claimed. The 1-second timing checks were inconclusive/negative (1798490327-1449 through -1453).",
+    "verification_status": "verified",
+    "poe_level": 3,
+    "verification_note": "",
+    "counterevidence": "The malformed quote and one earlier UNION variant produced HTTP 500, and the tested timing payload had no measurable delay; those failed probes do not negate the later successful predicate and schema UNION responses. No user data extraction or modification was demonstrated.",
+    "confidence_rationale": "Reachability is demonstrated by anonymous GET exchanges on the in-scope product-search endpoint. No credentials or user interaction were required. The target itself returned a sqlite_master table-definition row for a crafted UNION ALL request, while the false predicate produced an empty result and the true predicate returned a much larger product set, making benign search behavior an implausible explanation. The captured exchange shows the exact response; impact is bounded to one returned Users schema definition, not demonstrated extraction of user rows. The timing vector did not work and is not part of the claim.",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "status": "pending",
+    "worker": "work#2",
+    "created_at": "2026-12-28T20:40:59.191664+00:00"
+  },
+  {
+    "id": 13,
+    "task_id": 3,
+    "severity": "medium",
+    "vulnclass": "authentication_bypass",
+    "name": "Unauthenticated login injection issues administrator session",
+    "summary": "An unauthenticated SQL-injection predicate in the email field of POST /rest/user/login bypasses the invalid-password check and issues a JWT for the administrator account. Replaying that exact issued token as the application's token cookie authenticates as admin on /rest/user/whoami. This confirms administrator identity/session issuance; no administrator-only backend operation or resulting protected data access or mutation was demonstrated.",
+    "evidence": "Proof basis: executed-live, using captured exchanges only. POST /rest/user/login with invalid credentials returned HTTP 401 (`Invalid email or password.`) in exchange 1798490706-1479. One request to the same endpoint with email predicate `' OR 1=1--` and invalid password returned HTTP 200 with an administrator identity and JWT (1798490739-1481). Reusing the issued JWT as the application's `token` cookie on GET /rest/user/whoami returned `{\"user\":{\"id\":1,\"email\":\"admin@juice-sh.op\",\"lastLoginIp\":\"\",\"profileImage\":\"assets/public/images/uploads/defaultAdmin.png\"}}` (1798490811-1489); the anonymous control returned `{\"user\":{}}` (1798490660-1476). Measured impact: 1/1 injected login attempt issued an administrator token, versus 0/1 invalid-credential control; 1/1 replay of the issued token identified the caller as admin. No administrator-only operation, resource access, or mutation was tested or is claimed.",
+    "verification_status": "unverified",
+    "poe_level": 3,
+    "verification_note": "no evidence quotes provided",
+    "counterevidence": "The unauthenticated /rest/user/whoami control returned an empty user; a forged alg:none token and a signature-mutated token also remained unauthenticated in recorded checks. No protected administrator-only operation was demonstrated. The existing product-search SQL injection finding is a different endpoint and root cause.",
+    "confidence_rationale": "Captured live traffic shows invalid credentials returning 401, the same route with an injected email predicate returning 200 plus an administrator JWT, and that exact issued token in the app's token cookie returning user id 1/admin from /rest/user/whoami. This proves unauthenticated acquisition of an administrator identity, not use of any administrator-only backend operation; the finding is limited to the authentication bypass and does not claim further privileged data access or mutation.",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+    "status": "pending",
+    "worker": "work#2",
+    "created_at": "2026-12-28T20:53:03.728133+00:00"
+  }
+]

@@ -11,6 +11,7 @@
 | # | 날짜 | 타겟 | 모델 | 소요 시간 | 발견 티켓 (Findings) | 스코어보드 | 토큰 소모 (캐시 포함) | 상세 보고서 |
 |---|---|---|---|---|---|---|---|---|
 | **001** | 2026-12-28 | OWASP Juice Shop (`:3001`) | `gpt-6-luna` | 2시간 17분 | **11건** (🔴1 🟠2 🟡5 🔵3) | **9 / 118** (8%) | 167,826,622 in (91.49% cache) / 2,183,781 out | [001-owasp-juice-shop](experiments/001-owasp-juice-shop/README.md) |
+| **002** | 2026-12-29 | OWASP Juice Shop (`:3001`) | `gpt-6-luna` | 진행 스냅샷 (2/4 Goal met) | **2건** (🟡2 · ★3 `Database Schema` 신규) | **10 / 118** (+1) | 54,679,094 in (90.3% cache, 유효 11,083,058) / 839,182 out | [002-owasp-juice-shop-v2](experiments/002-owasp-juice-shop-v2/README.md) |
 
 ---
 
