@@ -29,3 +29,10 @@ artex-experiments/
         ├── screenshots/                # Juice Shop 스코어보드 실제 캡처
         └── data/                       # 정제된 원본 JSON 데이터 (민감 정보 제외)
 ```
+
+---
+
+## 가이드 & 다음 진행 예정
+
+* 📘 **[GOAL_GUIDE.md](GOAL_GUIDE.md)** — ARTEX 엔진 코드 분석 기반 **Goal 작성 공식 & 목적별 프롬프트 템플릿**
+* 🎫 **[다음 진행 예정 티켓 (Issues)](https://github.com/hoin523/artex-experiments/issues)** — 실험 #002 계획 (세분화 Goal · 브라우저 XSS · 필터 우회 · 토큰 예산 가드)
