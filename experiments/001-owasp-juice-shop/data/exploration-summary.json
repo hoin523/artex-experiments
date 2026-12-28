@@ -1,0 +1,791 @@
+{
+  "exploration_nodes": [
+    {
+      "kind": "digest",
+      "state": "active",
+      "count": 23
+    },
+    {
+      "kind": "digest",
+      "state": "superseded",
+      "count": 92
+    },
+    {
+      "kind": "fact",
+      "state": "confirmed",
+      "count": 223
+    },
+    {
+      "kind": "fact",
+      "state": "origin",
+      "count": 1
+    },
+    {
+      "kind": "finding",
+      "state": "confirmed",
+      "count": 11
+    },
+    {
+      "kind": "goal",
+      "state": "met",
+      "count": 1
+    },
+    {
+      "kind": "intent",
+      "state": "blocked",
+      "count": 4
+    },
+    {
+      "kind": "intent",
+      "state": "done",
+      "count": 175
+    },
+    {
+      "kind": "intent",
+      "state": "exhausted",
+      "count": 5
+    }
+  ],
+  "goals": [
+    {
+      "id": 2,
+      "state": "met",
+      "payload": {
+        "text": "http://192.168.75.31:3001 웹앱과 REST API에서 SQL Injection(로그인 우회), 민감 파일 노출(/ftp 등), IDOR, XSS, 권한 상승 취약점을 찾아 재현 가능한 HTTP 요청/응답 증거와 함께 보고하라."
+      },
+      "created_at": "2026-12-28T13:35:52.251375+00:00"
+    }
+  ],
+  "intents": [
+    {
+      "id": 4,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "For goal #2, assess the Juice Shop login and related authentication flows at http://192.168.75.31:3001 for SQL injection/login bypass, then retain exact reproducible HTTP request/response evidence for any confirmed flaw.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:40:34.550139+00:00"
+    },
+    {
+      "id": 5,
+      "state": "blocked",
+      "payload": {
+        "summary": "For goal #2, enumerate and verify sensitive-file exposure on http://192.168.75.31:3001 (including the known-relevant /ftp area and linked files) and capture reproducible HTTP request/response evidence for any accessible sensitive content.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:40:34.553542+00:00"
+    },
+    {
+      "id": 6,
+      "state": "blocked",
+      "payload": {
+        "summary": "For goal #2, map Juice Shop REST API object identifiers and authorization boundaries at http://192.168.75.31:3001, test for IDOR and privilege escalation across relevant roles, and preserve exact HTTP evidence for confirmed access or role changes.",
+        "asset_ids": [
+          1
+        ],
+        "steered_chains": [
+          {
+            "id": "sqli_to_auth_or_exec@unknown_host",
+            "after": 8
+          }
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:40:34.555697+00:00"
+    },
+    {
+      "id": 7,
+      "state": "blocked",
+      "payload": {
+        "summary": "For goal #2, identify user-controlled inputs and rendering contexts in the Juice Shop web app/API at http://192.168.75.31:3001, test for reflected, stored, and DOM-based XSS, and capture reproducible HTTP request/response evidence for any confirmed execution.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:40:34.558048+00:00"
+    },
+    {
+      "id": 10,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/ftp/acquisitions.md",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "For goal #2, recover this task’s own captured HTTP exchanges for anonymous /ftp/acquisitions.md and /ftp/incident-support.kdbx from the existing traffic records, then report the sensitive-file exposure using only valid in-task request/response references; the prior reporter was blocked by a cross-task index traffic ID.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:42:12.339434+00:00"
+    },
+    {
+      "id": 12,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, continue the interrupted XSS assessment of Juice Shop at http://192.168.75.31:3001 by reviewing the already captured main.js and normal HTTP/API surfaces for user-controlled rendering sinks, then verify reflected or DOM XSS with non-mutating inputs and retain exact request/response evidence; avoid stored-content writes while the host mutation lease is held, and use ordinary HTTP rather than the repeatedly blocked RawHTTP path.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:42:23.581956+00:00"
+    },
+    {
+      "id": 16,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|bola|",
+          "route": "/api/basketitems/{id}",
+          "reason": "capability",
+          "reward": 0.5
+        },
+        "summary": "For goal #2, continue the interrupted IDOR assessment at http://192.168.75.31:3001 from its captured REST API work: verify whether the 2xx response on GET /api/BasketItems/{id} exposes an object outside the registered audit user's ownership, comparing that user's session with anonymous access and any already available second identity; preserve exact request/response evidence.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:43:31.42238+00:00"
+    },
+    {
+      "id": 17,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "reason": "capability",
+          "reward": 0.5
+        },
+        "summary": "For goal #2, follow the confirmed SQLi lead at http://192.168.75.31:3001 by using the login-bypass result to validate what authenticated administrator access is actually obtained and assess a distinct privilege/data escalation path through the resulting authenticated API session; retain reproducible HTTP evidence. [sqli_to_auth_or_exec@unknown_host]",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:43:31.424835+00:00"
+    },
+    {
+      "id": 20,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "For goal #2, use RawHTTP with a desync_probe against the declared target URL http://192.168.75.31:3001 and test the observed candidate virtual hosts (such as localhost:3000 and localhost:4200) via smuggled_host or a raw Host header while keeping the carrier URL pinned to the declared target, to determine whether alternate app routing exposes an unauthenticated sensitive surface; preserve exact HTTP evidence.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:44:09.917568+00:00"
+    },
+    {
+      "id": 21,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|bola|",
+          "route": "/api/basketitems/{id}",
+          "reason": "route_or_auth_gap",
+          "reward": 0.25
+        },
+        "summary": "For goal #2, after the active host mutation lease is released, document the already-confirmed cross-customer IDOR on GET http://192.168.75.31:3001/api/BasketItems/1 with its existing customer/admin exchanges and test a small set of additional read-only basket-item objects for cross-owner access, following the confirmed adjacent pivot rather than repeating anonymous access.",
+        "asset_ids": [
+          1
+        ],
+        "wait_for_lease": true,
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:44:12.842898+00:00"
+    },
+    {
+      "id": 29,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "route": "/",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, resolve the product-search XSS lead on http://192.168.75.31:3001 by loading /#/search?q= through a browser-capable harness or equivalent DOM execution setup, testing whether the q value reaches the recorded bypassSecurityTrustHtml-to-innerHTML sink, and preserve exact HTTP evidence for any executable result; keep tests non-mutating while the host lease is active.",
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:44:43.773649+00:00"
+    },
+    {
+      "id": 30,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, use the already-confirmed administrator JWT obtained through the login SQLi on http://192.168.75.31:3001 to test distinct administrator-only state-changing API functions and determine whether a genuine privilege boundary or sensitive authentication material can be accessed, comparing the customer/admin behavior without repeating public user-list access.",
+        "steered_chains": [
+          {
+            "id": "sqli_to_auth_or_exec@unknown_host",
+            "after": 35
+          }
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:44:43.777573+00:00"
+    },
+    {
+      "id": 31,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|bola|",
+          "reason": "capability",
+          "reward": 0.5
+        },
+        "summary": "For goal #2, continue the confirmed cross-customer IDOR assessment on http://192.168.75.31:3001 by comparing authenticated customer access across additional read-only object endpoints and ownership identifiers, following the observed BasketItems exposure without duplicating the currently running additional basket-item checks.",
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:44:43.780932+00:00"
+    },
+    {
+      "id": 35,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, pursue a distinct non-mutating reflected-XSS angle on http://192.168.75.31:3001 by reviewing already observed frontend/API routes and testing unexamined query, path, and response-rendering inputs (not repeating the negative product-search and track-order cases); capture exact HTTP evidence and do not perform stored-content writes while the host mutation lease is active.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:45:27.075876+00:00"
+    },
+    {
+      "id": 36,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|bola|",
+          "route": "/api/basketitems/{id}",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "For goal #2, record the confirmed cross-customer IDOR on http://192.168.75.31:3001/api/BasketItems/{id} as a finding from the existing customer-versus-owner evidence for item IDs 1, 2, 4, 5, and 7, verifying the captured HTTP exchanges without repeating target access tests.",
+        "asset_ids": [
+          1
+        ],
+        "wait_for_lease": true,
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:45:38.387282+00:00"
+    },
+    {
+      "id": 40,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|bola|",
+          "reason": "capability",
+          "reward": 0.5
+        },
+        "summary": "For goal #2, extend the confirmed read-only IDOR assessment on http://192.168.75.31:3001 beyond BasketItems and the already-tested administrator basket by identifying observed REST object routes with ownership identifiers and comparing a saved customer session against the owning identity or anonymous control, prioritizing distinct customer/order resources and preserving exact HTTP evidence.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:46:13.430695+00:00"
+    },
+    {
+      "id": 43,
+      "state": "blocked",
+      "payload": {
+        "summary": "For goal #2, after the active mutation lease on http://192.168.75.31:3001 is released, test a distinct stored-XSS path through user-submitted feedback or review content and its rendered view, using a harmless payload and preserving request/response evidence; verify execution rather than treating stored markup alone as confirmation.",
+        "asset_ids": [
+          1
+        ],
+        "wait_for_lease": true,
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:46:38.71014+00:00"
+    },
+    {
+      "id": 45,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "route": "/api/users",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, use the previously confirmed administrator and customer sessions to review distinct authenticated REST endpoints on http://192.168.75.31:3001 for private authentication or signing material, comparing access controls and excluding the already-tested /api/Users and admin-configuration routes; keep requests read-only and report only exact HTTP evidence [sqli_to_auth_or_exec@unknown_host]",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:47:09.26547+00:00"
+    },
+    {
+      "id": 46,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "route": "/api/users",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, use the saved customer and SQLi-derived administrator sessions to compare access to distinct read-only administrator REST resources on http://192.168.75.31:3001 and identify a genuine privilege boundary, excluding /api/Users, /rest/admin/application-configuration, and the private authentication-material review already queued; preserve exact HTTP evidence without changing server state.",
+        "asset_ids": [
+          1
+        ],
+        "steered_chains": [
+          {
+            "id": "sqli_to_auth_or_exec@unknown_host",
+            "after": 63
+          }
+        ],
+        "wait_for_lease": true,
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:47:18.981657+00:00"
+    },
+    {
+      "id": 47,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|bola|",
+          "route": "/rest/basket/{id}",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "For goal #2, turn the confirmed customer-to-administrator cross-customer read on GET http://192.168.75.31:3001/rest/basket/1 into a separately evidenced IDOR finding using the existing owner/customer/anonymous HTTP exchanges in fact #38, without repeating requests or modifying data.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:47:25.07167+00:00"
+    },
+    {
+      "id": 50,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/feedbacks/{id}",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "For goal #2, investigate the newly observed REST access gaps on http://192.168.75.31:3001 by comparing the saved customer session with an appropriate owner or anonymous control on the observed GET /api/Feedbacks/{id} route and verifying whether /api/Products/{id} is accessible beyond its observed OPTIONS response; report only demonstrated unauthorized object data access and preserve exact HTTP evidence.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:47:46.287487+00:00"
+    },
+    {
+      "id": 51,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|bola|",
+          "route": "/api/users/{id}",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "For goal #2, register the already-confirmed cross-customer profile IDOR on http://192.168.75.31:3001/api/Users/2 as a distinct finding from the basket endpoints, using the saved customer-versus-anonymous HTTP evidence in fact #48 and its recorded exchanges without repeating requests.",
+        "asset_ids": [
+          1
+        ],
+        "wait_for_lease": true,
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:47:51.50814+00:00"
+    },
+    {
+      "id": 55,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/feedbacks",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, after the active mutation lease on http://192.168.75.31:3001 is released, use RaceHTTP for 1–25 rounds with between_rounds to verify whether the observed failed POST /api/Feedbacks changes shared CAPTCHA state at GET /rest/captcha, using the recorded before/mutator/after exchanges 1798465665-0835, 1798465665-0836, and 1798465672-0838 as the causal baseline; keep any writes minimal and preserve exact HTTP evidence.",
+        "asset_ids": [
+          1
+        ],
+        "wait_for_lease": true,
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:48:13.690055+00:00"
+    },
+    {
+      "id": 56,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|authn|",
+          "route": "/api/feedbacks",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, after the active mutation lease on http://192.168.75.31:3001 is released, verify the observed Authorization JWT lacking an exp claim on POST /api/Feedbacks by checking token acceptance only through safe read-only authorization comparisons against an ordinary customer session; determine whether it enables unauthorized or elevated access, and preserve exact HTTP request/response evidence without changing server state.",
+        "asset_ids": [
+          1
+        ],
+        "wait_for_lease": true,
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:48:21.247287+00:00"
+    },
+    {
+      "id": 64,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "route": "/",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, verify the previously observed product-search DOM-XSS sink on http://192.168.75.31:3001/#/search?q= with a browser-capable execution oracle (or a supported equivalent), using a harmless payload to establish script execution rather than relying on static sink analysis, and preserve exact HTTP and execution evidence.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:49:47.7159+00:00"
+    },
+    {
+      "id": 65,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, continue the interrupted stored-XSS test on http://192.168.75.31:3001 from checkpoint #59: finish the harmless feedback submission and rendered-view verification without repeating the completed setup, and confirm execution in a browser-capable context before reporting.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:49:47.718496+00:00"
+    },
+    {
+      "id": 71,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, use the confirmed SQL injection on http://192.168.75.31:3001 to test a distinct deeper escalation path through administrator-only data or database-backed read/write behavior, building on the proven login bypass and preserving reproducible HTTP evidence; [sqli_to_auth_or_exec@unknown_host]",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:51:08.001748+00:00"
+    },
+    {
+      "id": 72,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, pursue the still-unverified product-search DOM-XSS lead on http://192.168.75.31:3001 only if an available supported browser execution oracle can be used; otherwise record the precise blocker and focus on an alternative client-side execution route rather than repeating static sink review.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:51:15.114665+00:00"
+    },
+    {
+      "id": 81,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, pursue an XSS route on http://192.168.75.31:3001 distinct from product search and feedback by identifying a separate user-controlled value returned in an HTML-capable HTTP response and testing whether a harmless marker is reflected in an executable context; preserve exact request/response evidence and do not rely on unavailable browser execution.",
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:51:57.566579+00:00"
+    },
+    {
+      "id": 84,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, use the confirmed SQLi-derived administrator session on http://192.168.75.31:3001 to test whether a narrowly scoped role or privilege field can be changed on the assessment's own test account, because the earlier write check never reached the target while a mutation lease was held; preserve the exact HTTP request/response and avoid touching other users.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:52:57.35691+00:00"
+    },
+    {
+      "id": 85,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, investigate a distinct reflected-XSS path on http://192.168.75.31:3001 by identifying HTML-returning REST or error routes other than the previously tested login and user-ID paths, testing only harmless input for executable-context reflection, and recording HTTP evidence; do not repeat product-search or feedback tests.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:52:57.4679+00:00"
+    },
+    {
+      "id": 90,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, inspect the Juice Shop frontend's non-search, non-feedback routes for a distinct client-side DOM-XSS sink, then test only harmless input on any newly identified route and preserve reproducible HTTP evidence; do not repeat the already checked search, feedback, login/user-ID, or escaped Orders/Captchas error paths.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:53:42.168932+00:00"
+    },
+    {
+      "id": 97,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "route": "/api/users/{id}",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "For goal #2, continue the confirmed SQLi-to-privilege chain on http://192.168.75.31:3001 by identifying a distinct writable API route that accepts the SQLi-derived administrator session, then test only a minimal role/privilege change on assessment-owned account 28; do not repeat the failed /api/Users/28 methods, and capture exact HTTP evidence if a change succeeds. [sqli_to_auth_or_exec@unknown_host]",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:54:39.2952+00:00"
+    },
+    {
+      "id": 98,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, statically inspect the Juice Shop JavaScript bundles and route handling for the newly identified /#/jobs recruiting page on http://192.168.75.31:3001, tracing any attacker-controlled URL or query input to an unsafe DOM sink; if a concrete candidate exists, test only harmless input and preserve reproducible HTTP request/response evidence, since the earlier shell-only check could not verify client-side rendering.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:54:52.824101+00:00"
+    },
+    {
+      "id": 102,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "route": "/",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, deepen the unpursued /#/jobs DOM-XSS lead on http://192.168.75.31:3001: use an available authorized browser execution harness with a harmless q marker in the hash fragment, verify whether Angular renders it through the trusted innerHTML sink, and preserve the exact reproducible SPA HTTP exchange plus browser-side DOM/execution evidence; do not repeat shell-only GET checks or claim XSS from static analysis alone.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:56:01.402401+00:00"
+    },
+    {
+      "id": 103,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "route": "/api/users/{id}",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, map documented and client-side REST route definitions on http://192.168.75.31:3001 to identify a distinct account-management write endpoint that accepts the confirmed SQLi-derived administrator JWT, then test only a minimal reversible privilege change on assessment-owned account 28 and preserve exact HTTP evidence; exclude the already-failed /api/Users/28 methods and /b2b/v2/orders, whose separate verifier rejected that JWT. [sqli_to_auth_or_exec@unknown_host]",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:56:16.52418+00:00"
+    },
+    {
+      "id": 106,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "route": "/api/users/{id}",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #2, continue from the blocked static-harvest checkpoint by mapping the already-served frontend bundles and alternate API documentation on http://192.168.75.31:3001 with an authorized read-only method that does not require creating a script in the denied intent directory; identify any distinct account-management write route, then only if one is evidenced assess a minimal reversible change on assessment-owned account 28 using the SQLi-derived administrator session, avoiding the already-failed /api/Users/28 methods and rejected /b2b/v2/orders JWT. [sqli_to_auth_or_exec@unknown_host]",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:58:26.911141+00:00"
+    },
+    {
+      "id": 109,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/users/{id}",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "Serves goal #2: on http://192.168.75.31:3001, assess whether the user-registration endpoint permits role or privilege mass assignment when creating only a new assessment-owned account, using a harmless test identity and verifying its resulting role; this is distinct from the already-failed /api/Users/28 update methods and may expose an independent privilege-escalation path.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T13:59:28.17237+00:00"
+    },
+    {
+      "id": 112,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Serves goal #2: on http://192.168.75.31:3001, use the newly created assessment-owned admin account from finding #110 to verify whether its admin session can access a representative admin-only REST endpoint or perform a harmless admin-only action, distinguishing actual elevated authorization from the accepted role claim and preserving HTTP request/response evidence.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T14:00:05.161757+00:00"
+    },
+    {
+      "id": 114,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Serves goal #2: on http://192.168.75.31:3001, use the assessment-owned admin account and a saved customer control to test a harmless endpoint with explicit admin-only authorization whose token verifier accepts normal signed sessions, so role-based authorization is distinguished from the claim and decoder failures already observed.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T14:01:52.798085+00:00"
+    }
+  ],
+  "assets_by_type": [
+    {
+      "type": "endpoint",
+      "count": 10
+    },
+    {
+      "type": "ip",
+      "count": 1
+    }
+  ]
+}

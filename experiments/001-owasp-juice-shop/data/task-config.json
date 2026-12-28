@@ -1,0 +1,28 @@
+{
+  "task_id": 1,
+  "name": "OWASP Juice Shop 로컬 랩 테스트",
+  "status": "done",
+  "task_mode": "goal",
+  "turbo": true,
+  "target_gate": false,
+  "coverage_enabled": true,
+  "description": "로컬 Docker로 실행 중인 OWASP Juice Shop 취약점 실습 환경입니다.\n타겟: http://192.168.75.31:3001",
+  "goal": "http://192.168.75.31:3001 웹앱과 REST API에서 SQL Injection(로그인 우회), 민감 파일 노출(/ftp 등), IDOR, XSS, 권한 상승 취약점을 찾아 재현 가능한 HTTP 요청/응답 증거와 함께 보고하라.",
+  "created_at": "2026-12-28T13:35:52.214597+00:00",
+  "completed_at": "2026-12-28T15:57:12.436513+00:00",
+  "llm_profile": {
+    "name": "openai",
+    "format": "openai-responses",
+    "model": "gpt-6-luna"
+  },
+  "scope": [
+    {
+      "kind": "ip",
+      "domain": null,
+      "net": "192.168.75.31/32",
+      "value": null,
+      "source": "manual",
+      "approved_by_operator": true
+    }
+  ]
+}
