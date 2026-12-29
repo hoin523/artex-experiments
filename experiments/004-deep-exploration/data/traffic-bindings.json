@@ -1,0 +1,34 @@
+[
+  {
+    "finding_id": 17,
+    "task_id": 6,
+    "role": "proof",
+    "note": "Anonymous GET returns the confidential plaintext acquisition-plan document with HTTP 200; direct proof of disclosure.",
+    "position": 0,
+    "snapshot_id": "d07de7e4eb8faed786eaa67e528ab711c86fee64b76fb4f25c5680a35e4f0e00",
+    "method": "GET",
+    "url": "http://192.168.75.31:3001/ftp/acquisitions.md",
+    "status": 200,
+    "content_type": "text/markdown; charset=UTF-8",
+    "req_len": 0,
+    "resp_len": 909,
+    "req_head_preview": "[encrypted-at-rest]",
+    "resp_head_preview": "[encrypted-at-rest]"
+  },
+  {
+    "finding_id": 18,
+    "task_id": 6,
+    "role": "proof",
+    "note": "Captured anonymous GET and HTTP 200 JSON response directly demonstrate nested cross-user records and credential-related fields; one request returned a 6,183-byte collection.",
+    "position": 0,
+    "snapshot_id": "3049f58ab5a8be50fa20c45fb3f11fcb911232117ff0ce4fc640e4092f810f48",
+    "method": "GET",
+    "url": "http://192.168.75.31:3001/rest/memories",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "req_len": 0,
+    "resp_len": 6183,
+    "req_head_preview": "[encrypted-at-rest]",
+    "resp_head_preview": "[encrypted-at-rest]"
+  }
+]

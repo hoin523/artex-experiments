@@ -1,0 +1,20 @@
+[
+  {
+    "id": 19,
+    "task_id": 8,
+    "severity": "high",
+    "vulnclass": "sensitive_data_exposure",
+    "name": "Anonymous /rest/memories exposes nested user credential material",
+    "summary": "An unauthenticated GET to /rest/memories returns nine records containing nested account data, including email, role, password-shaped values, and deluxe tokens, without requiring Authorization or Cookie headers. The captured response demonstrates exposure of credential material for multiple associated users; credential cracking, token replay, and access beyond the nine returned records were not tested.",
+    "evidence": "Executed-live proof (recorded exchange 1798531248-3953): anonymous GET /rest/memories, with no Authorization or Cookie request header, received HTTP/1.1 200 OK and a JSON response containing 9 records. The records embed multiple User objects and expose account email, role, password-shaped values, and deluxeToken fields. Secret values are intentionally omitted here. Measured impact: 9 returned records; no claim is made about data beyond those records or successful credential use. The response directly proves disclosure; no authenticated comparison or repeat extraction was performed.",
+    "verification_status": "verified",
+    "poe_level": 3,
+    "verification_note": "",
+    "counterevidence": "Only one anonymous GET was used. It returned nine records; authenticated comparisons, pagination/filtering, password-hash cracking, token replay, and access to records beyond this response were not tested. Other anonymous GET endpoints sampled in the referenced exploration did not disclose account data.",
+    "confidence_rationale": "The captured anonymous response directly included nested account fields beyond public memory content: email, role, password-shaped values and deluxe tokens. The ordinary public-feed explanation does not account for that credential material. The evidence proves exposure of nine returned records but does not prove password cracking, token replay, or access to additional records.",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "status": "pending",
+    "worker": "work#1",
+    "created_at": "2026-12-29T08:05:11.309814+00:00"
+  }
+]

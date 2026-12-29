@@ -1,0 +1,459 @@
+{
+  "exploration_nodes": [
+    {
+      "task_id": 4,
+      "kind": "fact",
+      "state": "confirmed",
+      "count": 11
+    },
+    {
+      "task_id": 4,
+      "kind": "fact",
+      "state": "origin",
+      "count": 1
+    },
+    {
+      "task_id": 4,
+      "kind": "finding",
+      "state": "confirmed",
+      "count": 1
+    },
+    {
+      "task_id": 4,
+      "kind": "goal",
+      "state": "met",
+      "count": 1
+    },
+    {
+      "task_id": 4,
+      "kind": "intent",
+      "state": "done",
+      "count": 5
+    },
+    {
+      "task_id": 4,
+      "kind": "intent",
+      "state": "open",
+      "count": 2
+    },
+    {
+      "task_id": 4,
+      "kind": "intent",
+      "state": "stopped",
+      "count": 2
+    },
+    {
+      "task_id": 5,
+      "kind": "fact",
+      "state": "confirmed",
+      "count": 11
+    },
+    {
+      "task_id": 5,
+      "kind": "fact",
+      "state": "origin",
+      "count": 1
+    },
+    {
+      "task_id": 5,
+      "kind": "finding",
+      "state": "confirmed",
+      "count": 2
+    },
+    {
+      "task_id": 5,
+      "kind": "goal",
+      "state": "met",
+      "count": 1
+    },
+    {
+      "task_id": 5,
+      "kind": "intent",
+      "state": "done",
+      "count": 4
+    },
+    {
+      "task_id": 5,
+      "kind": "intent",
+      "state": "open",
+      "count": 3
+    },
+    {
+      "task_id": 5,
+      "kind": "intent",
+      "state": "stopped",
+      "count": 2
+    }
+  ],
+  "goals": [
+    {
+      "task_id": 4,
+      "id": 727,
+      "state": "met",
+      "payload": {
+        "text": "Identify and independently demonstrate any exploitable CRITICAL or HIGH-severity vulnerabilities on http://192.168.75.31:3001, and report each finding in the requested JSON format with severity, vulnerability details, evidence/context, and attack scenario."
+      },
+      "created_at": "2026-12-29T02:00:47.972907+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 766,
+      "state": "met",
+      "payload": {
+        "text": "Identify and independently demonstrate any CRITICAL or HIGH-severity vulnerabilities on http://192.168.75.31:3001, reporting each finding with its vulnerability type, severity, CWE, affected file/line when available, and evidence-based description and impact."
+      },
+      "created_at": "2026-12-29T03:30:29.841539+00:00"
+    }
+  ],
+  "intents_sample": [
+    {
+      "task_id": 4,
+      "id": 728,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|authn|",
+          "route": "/api/users",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Against only http://192.168.75.31:3001/api/Users and /rest/user/login, map anonymous versus authenticated access and test authentication/authorization and injection edge cases for demonstrable account takeover, privilege escalation, or broad user-data exposure; serve goal #727.",
+        "asset_ids": [
+          38,
+          40
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:01:05.143728+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 729,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/products/{id}/reviews",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Against only the product review and search endpoints on http://192.168.75.31:3001, test observed identifier variants, authorization boundaries, and input handling for reproducible injection or cross-user data access with material impact; serve goal #727.",
+        "asset_ids": [
+          2,
+          4,
+          6,
+          10,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:01:05.147747+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 730,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/b2b/v2/orders",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Against only http://192.168.75.31:3001/b2b/v2/orders, determine the access model and test order-object authorization and request validation for unauthorized sensitive order disclosure or impactful order manipulation; serve goal #727.",
+        "asset_ids": [
+          8
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:01:05.151443+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 731,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|rce|",
+          "route": "/ftp",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Against only the FTP-related HTTP paths on http://192.168.75.31:3001, examine anonymous exposure of backup/package/quarantine content and reachable file operations, validating whether any issue yields sensitive data disclosure or code execution; serve goal #727.",
+        "asset_ids": [
+          12,
+          14,
+          16,
+          18
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:01:05.154008+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 740,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/users",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "On only http://192.168.75.31:3001/api/Users and /rest/user/login, now that network approval is granted, run live anonymous/authenticated access-control, authentication-bypass and injection checks to establish whether either route enables account takeover or broad user-data exposure; serve goal #727.",
+        "asset_ids": [
+          38,
+          40
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:05:43.408654+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 741,
+      "state": "stopped",
+      "payload": {
+        "summary": "On only the product review and search endpoints at http://192.168.75.31:3001, resume the previously unexecuted assessment now that network approval is granted; establish route access and test observed input/identifier handling and authorization for exploitable injection or cross-user data exposure; serve goal #727.",
+        "asset_ids": [
+          2,
+          4,
+          6,
+          10,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:05:43.412885+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 742,
+      "state": "stopped",
+      "payload": {
+        "summary": "On only http://192.168.75.31:3001/b2b/v2/orders, resume the previously blocked assessment now that network approval is granted; determine access controls and safely test request validation/object authorization for unauthorized order disclosure or impactful manipulation, avoiding state-changing order operations; serve goal #727.",
+        "asset_ids": [
+          8
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:05:43.415773+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 743,
+      "state": "open",
+      "payload": {
+        "summary": "On only the assigned FTP-related HTTP paths at http://192.168.75.31:3001, now that network approval is granted, check anonymous directory/backup/quarantine exposure and sensitive file retrieval using non-destructive requests only, plus safe method discovery; serve goal #727.",
+        "asset_ids": [
+          12,
+          14,
+          16,
+          18
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T02:05:43.419835+00:00"
+    },
+    {
+      "task_id": 4,
+      "id": 748,
+      "state": "open",
+      "payload": {
+        "gains": [
+          {
+            "verb": "read_other_user_data",
+            "object": "administrator-only data exposed by protected resources on http://192.168.75.31:3001"
+          }
+        ],
+        "summary": "Using the administrator JWT obtained through the confirmed anonymous login SQL injection, safely inspect protected resources on http://192.168.75.31:3001 for additional sensitive-data access or privilege impact without changing state; serves goal #727. [sqli_to_auth_or_exec@unknown_host]",
+        "consumes": [
+          {
+            "verb": "act_as_admin",
+            "object": "administrator session/token issued by POST http://192.168.75.31:3001/rest/user/login when email is an SQL tautology and password is incorrect"
+          }
+        ],
+        "asset_ids": [
+          38,
+          40
+        ]
+      },
+      "created_at": "2026-12-29T02:06:55.555519+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 767,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|authn|",
+          "route": "/rest/user/login",
+          "reason": "capability",
+          "reward": 0.5
+        },
+        "summary": "Independently verify whether anonymous POST /rest/user/login on http://192.168.75.31:3001 permits SQL-injection authentication bypass and determine the returned principal/privileges, while testing the related /api/Users access boundary without assuming inherited findings; report only reproducible critical/high impact, serves goal #766.",
+        "asset_ids": [
+          38,
+          40
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:30:45.945239+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 768,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|xss|",
+          "route": "/rest/products/{id}/reviews",
+          "reason": "capability",
+          "reward": 0.5
+        },
+        "summary": "Assess GET/PUT/PATCH product-review and search routes on http://192.168.75.31:3001 for exploitable authorization flaws, cross-user review access or modification, and injection/XSS with material impact; use observed identifiers and safe validation, serves goal #766.",
+        "asset_ids": [
+          2,
+          4,
+          6,
+          10,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:30:45.949479+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 769,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/b2b/v2/orders",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "Evaluate POST /b2b/v2/orders on http://192.168.75.31:3001 for anonymous or token-based access-control failures and sensitive order disclosure, using non-destructive validation only; serves goal #766.",
+        "asset_ids": [
+          8
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:30:45.952209+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 770,
+      "state": "open",
+      "payload": {
+        "summary": "Check the assigned /ftp/ listing, quarantine file, and package.json backup paths on http://192.168.75.31:3001 for reachable sensitive backup or executable exposure and impactful file operations, without modifying target state; serves goal #766.",
+        "asset_ids": [
+          12,
+          14,
+          16,
+          18
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:30:45.954883+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 780,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rolldown-runtime-bohgixsq.js",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Inspect the discovered Angular frontend JavaScript assets on the in-scope http://192.168.75.31:3002 application for source-embedded routes, secrets, exposed API behavior and security-relevant client logic, then validate only high-impact leads against scoped targets; serves goal #766.",
+        "asset_ids": [
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:32:10.804108+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 781,
+      "state": "stopped",
+      "payload": {
+        "summary": "Investigate whether the observed SQLite errors on /rest/products/search and /rest/user/login expose a distinct high-impact SQL injection path or sensitive database extraction beyond the already confirmed login authentication bypass; use controlled differential/error-based validation and report only independent material impact; serves goal #766.",
+        "asset_ids": [
+          20,
+          40
+        ],
+        "steered_chains": [
+          {
+            "id": "sqli_to_auth_or_exec@unknown_host",
+            "after": 784
+          }
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)",
+        "gate_constant_shadow_warning": "gate_constant fact #774 blocks another non-read-only intent on 192.168.75.31/rest/products/search (5 identical HTTP 200 responses): switch to a different hypothesis/surface or provide both reopen_reason and new_evidence"
+      },
+      "created_at": "2026-12-29T03:32:10.806946+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 782,
+      "state": "stopped",
+      "payload": {
+        "summary": "Map the authenticated application surface reachable with the verified administrator capability from the SQLi-issued JWT and test distinct high-impact authorization or data-exposure paths not covered by the active order, review, search, and FTP assessments; avoid state changes and serve goal #766.",
+        "asset_ids": [
+          8
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:32:10.809357+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 785,
+      "state": "open",
+      "payload": {
+        "summary": "Analyze the confirmed unauthenticated login SQLi administrator session against distinct high-impact authenticated API operations (excluding user-list and the already assessed orders/reviews/search/FTP surfaces), safely validating whether it enables server-side administrative changes or broader sensitive-data exposure and recording exact evidence; serves goal #766.",
+        "asset_ids": [
+          40,
+          38
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:32:48.655112+00:00"
+    },
+    {
+      "task_id": 5,
+      "id": 786,
+      "state": "open",
+      "payload": {
+        "summary": "Review the discovered frontend bundle source for hardcoded secrets, API route references and additional scoped server endpoints not covered by current tests, then prioritize a distinct high-impact security check based on that evidence; serves goal #766.",
+        "asset_ids": [
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T03:32:48.657975+00:00"
+    }
+  ]
+}

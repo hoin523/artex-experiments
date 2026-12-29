@@ -1,6 +1,7 @@
 [
   {
     "finding_id": 12,
+    "task_id": 3,
     "role": "baseline",
     "note": "Unauthenticated normal search control response.",
     "position": 0,
@@ -16,6 +17,7 @@
   },
   {
     "finding_id": 12,
+    "task_id": 3,
     "role": "proof",
     "note": "True predicate produced an expanded product result set, supporting SQL expression control.",
     "position": 1,
@@ -31,6 +33,7 @@
   },
   {
     "finding_id": 12,
+    "task_id": 3,
     "role": "verification",
     "note": "False predicate returned an empty result for comparison with the true predicate.",
     "position": 2,
@@ -46,6 +49,7 @@
   },
   {
     "finding_id": 12,
+    "task_id": 3,
     "role": "proof",
     "note": "UNION ALL query against sqlite_master returned the Users CREATE TABLE schema definition in the JSON response.",
     "position": 3,
@@ -61,6 +65,7 @@
   },
   {
     "finding_id": 12,
+    "task_id": 3,
     "role": "supporting",
     "note": "Single quote caused SQLITE_ERROR and the response disclosed the constructed SQL statement.",
     "position": 4,
@@ -76,6 +81,7 @@
   },
   {
     "finding_id": 13,
+    "task_id": 3,
     "role": "baseline",
     "note": "Invalid-credentials control on the login endpoint returned 401.",
     "position": 0,
@@ -91,6 +97,7 @@
   },
   {
     "finding_id": 13,
+    "task_id": 3,
     "role": "proof",
     "note": "Injected email predicate with invalid password returned 200 and an administrator identity/JWT.",
     "position": 1,
@@ -106,6 +113,7 @@
   },
   {
     "finding_id": 13,
+    "task_id": 3,
     "role": "baseline",
     "note": "Anonymous identity baseline returned an empty user object.",
     "position": 2,
@@ -121,6 +129,7 @@
   },
   {
     "finding_id": 13,
+    "task_id": 3,
     "role": "verification",
     "note": "The login-issued JWT as token cookie returned the administrator identity.",
     "position": 3,

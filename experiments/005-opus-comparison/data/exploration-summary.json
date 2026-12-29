@@ -1,0 +1,628 @@
+{
+  "exploration_nodes": [
+    {
+      "task_id": 7,
+      "kind": "fact",
+      "state": "origin",
+      "count": 1
+    },
+    {
+      "task_id": 8,
+      "kind": "fact",
+      "state": "confirmed",
+      "count": 19
+    },
+    {
+      "task_id": 8,
+      "kind": "fact",
+      "state": "origin",
+      "count": 1
+    },
+    {
+      "task_id": 8,
+      "kind": "finding",
+      "state": "confirmed",
+      "count": 1
+    },
+    {
+      "task_id": 8,
+      "kind": "goal",
+      "state": "met",
+      "count": 1
+    },
+    {
+      "task_id": 8,
+      "kind": "intent",
+      "state": "done",
+      "count": 13
+    },
+    {
+      "task_id": 8,
+      "kind": "intent",
+      "state": "exhausted",
+      "count": 13
+    },
+    {
+      "task_id": 8,
+      "kind": "intent",
+      "state": "stopped",
+      "count": 1
+    },
+    {
+      "task_id": 9,
+      "kind": "fact",
+      "state": "origin",
+      "count": 1
+    },
+    {
+      "task_id": 10,
+      "kind": "fact",
+      "state": "confirmed",
+      "count": 1
+    },
+    {
+      "task_id": 10,
+      "kind": "fact",
+      "state": "origin",
+      "count": 1
+    }
+  ],
+  "goals": [
+    {
+      "task_id": 8,
+      "id": 1055,
+      "state": "met",
+      "payload": {
+        "text": "Identify and independently demonstrate any exploitable CRITICAL or HIGH-severity vulnerabilities in the target service at http://192.168.75.31:3001, and report substantiated findings in the requested JSON format."
+      },
+      "created_at": "2026-12-29T07:58:56.17803+00:00"
+    }
+  ],
+  "intents_sample": [
+    {
+      "task_id": 8,
+      "id": 1056,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/user/login",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "Serves goal #1055: on http://192.168.75.31:3001, assess whether the observed login/admin identity path reaches genuinely privileged administrative operations by comparing unauthenticated and authenticated access to the admin and identity routes, and verify any concrete authorization impact rather than treating a role claim alone as escalation.",
+        "asset_ids": [
+          40,
+          110,
+          154
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T07:59:15.179925+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1057,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|sqli|",
+          "route": "/rest/products/search",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: on http://192.168.75.31:3001, determine whether the known product-search SQL injection can expose actual sensitive application records beyond schema metadata, using a minimal, non-destructive and redacted proof to assess whether the impact reaches HIGH-level data disclosure.",
+        "asset_ids": [
+          20,
+          10
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T07:59:15.183819+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1058,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/users",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "Serves goal #1055: on http://192.168.75.31:3001, test read-only unauthenticated access and object-level authorization on the exposed user, card, address, and order-history APIs using observed identifiers, and establish whether any sensitive cross-user data can be retrieved without modifying records.",
+        "asset_ids": [
+          38,
+          80,
+          70,
+          134
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T07:59:15.186456+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1059,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/ftp",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: on http://192.168.75.31:3001, safely assess the exposed /ftp paths for hidden backup or configuration-file disclosure, including plausible path/encoding/filter handling, and determine whether any retrieved material would create a concrete high-impact compromise; do not follow links or redirect to another host or port.",
+        "asset_ids": [
+          12,
+          14,
+          16,
+          66
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T07:59:15.189128+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1062,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/products/search",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: on http://192.168.75.31:3001/rest/products/search, safely re-evaluate the known search SQL-injection impact with a minimal read-only proof of access to application data beyond schema metadata, redact any result, and stop without bulk retrieval or data changes.",
+        "asset_ids": [
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:00:12.95616+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1063,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|authn|",
+          "route": "/rest/user/security-question",
+          "reason": "route_or_auth_gap",
+          "reward": 0.25
+        },
+        "summary": "Serves goal #1055: on http://192.168.75.31:3001/rest/user/security-question, assess whether the unauthenticated read-only security-question response reveals account recovery material or otherwise enables a concrete authentication bypass; avoid reset/change operations and report only reproducible impact.",
+        "asset_ids": [
+          152
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:00:12.959027+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1066,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/memories",
+          "reason": "capability",
+          "reward": 0.5
+        },
+        "summary": "Serves goal #1055: on the authorized target http://192.168.75.31:3001, independently check whether anonymous read-only GETs to /rest/memories, /rest/wallet/balance, /rest/track-order, or /rest/deluxe-membership disclose sensitive account/order data; use only identifiers already observed in captured traffic, no enumeration or state-changing requests, and distinguish results from the specific 401/500 routes already tested.",
+        "asset_ids": [
+          132,
+          156,
+          142,
+          128
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:00:29.283778+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1071,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/ftp",
+          "reason": "route_or_auth_gap",
+          "reward": 0.25
+        },
+        "summary": "Serves goal #1055: on only http://192.168.75.31:3001, make a bounded, non-mutating GET assessment of the known /ftp listing and same-basename conventional backup suffixes to determine whether any file is unintentionally downloadable; do not use traversal, follow redirects off this exact origin, or retrieve large files.",
+        "asset_ids": [
+          12,
+          14,
+          16,
+          66
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:00:58.01749+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1072,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/products/search",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: on only http://192.168.75.31:3001/rest/products/search, perform a single bounded read-only check of the already observed search-injection behavior for exposure of at most one redacted non-sensitive application record beyond schema metadata; do not enumerate, retrieve credentials, or modify data.",
+        "asset_ids": [
+          20,
+          10
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:00:58.022726+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1073,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/securityanswers",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: on only http://192.168.75.31:3001, make read-only unauthenticated GET checks of /api/SecurityAnswers and /api/SecurityQuestions to determine whether recovery answers or other sensitive records are exposed; do not submit or change recovery data.",
+        "asset_ids": [
+          104,
+          106,
+          108
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:00:58.025247+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1074,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/user/login",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "Serves goal #1055: on only http://192.168.75.31:3001, identify a concrete read-only administrative operation from already available same-origin route documentation or captured application artifacts, then compare anonymous and the previously obtained admin-claim session responses on that operation to establish whether the role claim grants real protected access; do not probe other hosts or perform mutations.",
+        "asset_ids": [
+          40,
+          110,
+          154
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:00:58.028572+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1075,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/wallet/balance",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: using only one already-observed exposed deluxeToken value, perform a bounded read-only authorization check against http://192.168.75.31:3001/rest/wallet/balance to determine whether the anonymous /rest/memories disclosure enables access to protected account data; redact the token and all returned secrets, send no writes, and report only a reproducible material impact.",
+        "asset_ids": [
+          132,
+          156
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:01:22.417285+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1079,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/ftp/incident-support.kdbx",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Serves goal #1055: assess the already-downloaded 3,246-byte KeePass file from the anonymous listing at http://192.168.75.31:3001/ftp/incident-support.kdbx offline, determining only whether it is unencrypted or opens without a password and whether it contains material that could create a substantiated high-impact compromise; if a bounded same-origin retrieval is necessary, fetch only this known small file, do not brute-force passwords, use credentials, or disclose any secret values, and report only redacted metadata and evidence.",
+        "asset_ids": [
+          180,
+          12
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:02:30.85988+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1080,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|authn|",
+          "route": "/rest/user/security-question",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: deepen the observed omitted-email HTTP 500 on http://192.168.75.31:3001/rest/user/security-question by reviewing the captured stack-trace response and, only if needed, making one bounded read-only reproduction of that exact missing-parameter case to determine whether it exposes actionable secrets or enables a concrete authentication bypass; do not enumerate identities or invoke reset/change operations.",
+        "asset_ids": [
+          152
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:02:48.776575+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1083,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/user/authentication-details",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "Serves goal #1055: perform a single bounded anonymous read-only GET of http://192.168.75.31:3001/rest/user/authentication-details/ and assess whether it exposes authentication secrets, recovery answers, or other high-impact account data; do not enumerate identities or invoke any state-changing endpoint.",
+        "asset_ids": [
+          144
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:03:27.66098+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1084,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/challenges",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: assess anonymous read-only GET access to the observed collection endpoints on http://192.168.75.31:3001 (/api/Challenges, /api/BasketItems, /api/Deliverys, /api/Hints, /api/Quantitys, /api/Recycles, and /api/Products) for exposure of sensitive records or material authorization failures, using no writes, credential guessing, or identifier enumeration.",
+        "asset_ids": [
+          56,
+          76,
+          88,
+          92,
+          96,
+          100,
+          170
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:03:27.664797+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1085,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/securityanswers",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "Serves goal #1055: make one anonymous, read-only GET to http://192.168.75.31:3001/api/SecurityAnswers and /api/SecurityQuestions to determine whether the collection endpoints disclose recovery answers or other sensitive account data; do not submit, alter, or enumerate recovery records.",
+        "asset_ids": [
+          104,
+          106
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:03:31.268325+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1088,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/memories",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: continue from the proven anonymous disclosure on http://192.168.75.31:3001/rest/memories by checking, without supplying identities or changing state, whether a single bounded read-only request using the endpoint's documented/default pagination behavior exposes substantially more than the nine already returned sensitive records; redact all values and stop if expansion requires enumeration.",
+        "asset_ids": [
+          132
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:03:55.240362+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1089,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/user/security-question",
+          "reason": "clean_negative",
+          "reward": -0.15
+        },
+        "summary": "Serves goal #1055: make one bounded authorized read-only verification of the already-observed missing-email error at http://192.168.75.31:3001/rest/user/security-question, reviewing its recorded response and redacted stack trace for actionable secrets; do not enumerate accounts or invoke reset/change operations.",
+        "asset_ids": [
+          152
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:03:57.009081+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1091,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/user/login",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: deepen the already-confirmed unauthenticated SQL-based login identity bypass at http://192.168.75.31:3001/rest/user/login by verifying with the existing bounded non-destructive method whether the issued session grants any genuinely protected read-only operation beyond identity and public configuration; avoid further SQL extraction, credential disclosure, or all writes.",
+        "asset_ids": [
+          40,
+          154
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:04:09.767326+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1092,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/captcha",
+          "reason": "route_or_auth_gap",
+          "reward": 0.25
+        },
+        "summary": "Serves goal #1055: determine whether the unauthenticated read-only GET at http://192.168.75.31:3001/rest/captcha exposes sensitive data or a security-relevant bypass, with one bounded request and no challenge-solving or state-changing actions.",
+        "asset_ids": [
+          62
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:04:19.359768+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1093,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/country-mapping",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: make bounded anonymous read-only GET checks of the same-origin utility endpoints at http://192.168.75.31:3001 (/rest/country-mapping, /rest/repeat-notification, /rest/saveLoginIp, /rest/languages) for sensitive disclosures or concrete security impact; do not send writes or follow redirects off the authorized origin.",
+        "asset_ids": [
+          126,
+          138,
+          140,
+          160
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:04:19.363852+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1094,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/apply",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "Serves goal #1055: inspect only safe read-only GET behavior on the observed continue-code endpoints at http://192.168.75.31:3001 for unauthenticated exposure of sensitive or privileged data; do not call any /apply mutation route or guess codes.",
+        "asset_ids": [
+          114,
+          116,
+          120
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:04:19.366699+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1095,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/api/products",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: because the earlier multi-endpoint read-only run ended before making any request, independently perform one bounded anonymous GET of http://192.168.75.31:3001/api/Products and determine whether it exposes non-public sensitive fields or only ordinary catalog data; do not enumerate identifiers or submit writes.",
+        "asset_ids": [
+          170
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:04:28.244618+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1099,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/memories",
+          "reason": "finding_proved",
+          "reward": 1
+        },
+        "summary": "Serves goal #1055: validate and report the already-observed anonymous sensitive-data exposure at http://192.168.75.31:3001/rest/memories as a potential HIGH-impact finding using the recorded exchange, documenting the nine returned cross-user records and sensitive field types without reproducing or disclosing any values; do not repeat extraction or expand access.",
+        "asset_ids": [
+          132
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:04:50.022015+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1100,
+      "state": "exhausted",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/captcha",
+          "reason": "dead_end",
+          "reward": -0.35
+        },
+        "summary": "Serves goal #1055: deepen the observed challenge-answer disclosure at http://192.168.75.31:3001/rest/captcha by reviewing available same-origin route/source evidence to identify its consuming security gate and determine whether the disclosed answer enables a concrete HIGH/CRITICAL impact through a strictly non-mutating verification; do not submit recovery, account-change, or other state-changing requests, and report the boundary if impact cannot be safely established.",
+        "asset_ids": [
+          62
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:04:50.025093+00:00"
+    },
+    {
+      "task_id": 8,
+      "id": 1105,
+      "state": "stopped",
+      "payload": {
+        "summary": "Serves goal #1055: review already-captured first-party route and source artifacts for the consumer of the disclosed answer at http://192.168.75.31:3001/rest/captcha, determining whether the exposure reaches a concrete security-sensitive workflow without sending captcha submissions or changing account state; record the impact boundary if the artifacts do not establish a safe verification path.",
+        "asset_ids": [
+          62
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-29T08:05:40.217794+00:00"
+    }
+  ]
+}

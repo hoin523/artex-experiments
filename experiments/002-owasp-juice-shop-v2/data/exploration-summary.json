@@ -28,19 +28,19 @@
       "task_id": 3,
       "kind": "digest",
       "state": "active",
-      "count": 6
+      "count": 8
     },
     {
       "task_id": 3,
       "kind": "digest",
       "state": "superseded",
-      "count": 13
+      "count": 19
     },
     {
       "task_id": 3,
       "kind": "fact",
       "state": "confirmed",
-      "count": 65
+      "count": 84
     },
     {
       "task_id": 3,
@@ -70,7 +70,7 @@
       "task_id": 3,
       "kind": "intent",
       "state": "done",
-      "count": 52
+      "count": 69
     },
     {
       "task_id": 3,
@@ -79,8 +79,49 @@
       "count": 5
     }
   ],
-  "goals_task_3": [
+  "goals": [
     {
+      "task_id": 2,
+      "id": 538,
+      "state": "open",
+      "payload": {
+        "text": "Demonstrate DOM XSS through an event handler and Unicode-normalization/filter bypass, with reproducible evidence of JavaScript execution.",
+        "vulnclass": "XSS"
+      },
+      "created_at": "2026-12-28T19:09:43.277118+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 539,
+      "state": "open",
+      "payload": {
+        "text": "Demonstrate access to hidden files through Unicode path handling and path traversal under /ftp, with reproducible evidence.",
+        "vulnclass": "Path Traversal"
+      },
+      "created_at": "2026-12-28T19:09:43.282173+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 540,
+      "state": "open",
+      "payload": {
+        "text": "Demonstrate JWT algorithm/key confusion resulting in acceptance of a forged token and privilege escalation, with reproducible evidence.",
+        "vulnclass": "JWT Authentication Bypass"
+      },
+      "created_at": "2026-12-28T19:09:43.284321+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 541,
+      "state": "open",
+      "payload": {
+        "text": "Demonstrate time-based blind injection enabling database schema extraction and data injection, with reproducible evidence.",
+        "vulnclass": "SQLi"
+      },
+      "created_at": "2026-12-28T19:09:43.286809+00:00"
+    },
+    {
+      "task_id": 3,
       "id": 564,
       "state": "open",
       "payload": {
@@ -90,6 +131,7 @@
       "created_at": "2026-12-28T19:28:38.057039+00:00"
     },
     {
+      "task_id": 3,
       "id": 565,
       "state": "open",
       "payload": {
@@ -99,6 +141,7 @@
       "created_at": "2026-12-28T19:28:38.062686+00:00"
     },
     {
+      "task_id": 3,
       "id": 566,
       "state": "met",
       "payload": {
@@ -108,6 +151,7 @@
       "created_at": "2026-12-28T19:28:38.06447+00:00"
     },
     {
+      "task_id": 3,
       "id": 567,
       "state": "met",
       "payload": {
@@ -117,8 +161,218 @@
       "created_at": "2026-12-28T19:28:38.065806+00:00"
     }
   ],
-  "intents_task_3": [
+  "intents_sample": [
     {
+      "task_id": 2,
+      "id": 542,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #538, use the Juice Shop UI at http://192.168.75.31:3002 to locate its search/rendering path, then test a small set of event-handler payloads and Unicode-normalization/filter variants with a browser execution signal; avoid relying on script-tag-only behavior.",
+        "asset_ids": [
+          1,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:09:57.960897+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 543,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/ftp",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #539, investigate the in-scope FTP surface at http://192.168.75.31:3001/ftp/ and test directory listing plus a bounded set of Unicode-encoded and traversal paths against known FTP assets to determine whether hidden backup files are exposed.",
+        "asset_ids": [
+          1,
+          12,
+          14,
+          16,
+          18
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:09:57.963466+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 544,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "leaf": "|authn|",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #540, examine authentication and protected routes on the in-scope Juice Shop service at http://192.168.75.31:3001, identify the real token-validation flow, and safely test whether unsigned or alternate-key JWTs are accepted with a demonstrable privilege difference.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:09:57.965993+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 545,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/products/search",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #541, assess the product-search API at http://192.168.75.31:3001/rest/products/search for a low-impact differential timing oracle and injection behavior appropriate to the observed SQLite stack, stopping short of repeated long delays or excessive requests; pursue schema/data proof only if the oracle is established.",
+        "asset_ids": [
+          1,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:09:57.968608+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 551,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/search",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #538, inspect the in-scope Juice Shop client scripts referenced by http://192.168.75.31:3002/search to identify the search-input rendering path and candidate DOM sinks without attempting browser execution or generating load; this static sink map can guide verification if a browser runtime becomes available.",
+        "asset_ids": [
+          1
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:10:55.504552+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 552,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/ftp",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #539, continue the unfinished FTP checks at http://192.168.75.31:3001/ftp/ using a valid RawHTTP request shape with only the request sequence fields (no conflicting top-level single-request fields), then assess the directory listing and assigned bounded Unicode/traversal paths; the prior attempt never reached the target because its tool arguments were malformed.",
+        "asset_ids": [
+          1,
+          12,
+          14,
+          16,
+          18
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:11:05.050884+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 555,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/products/search",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #541, resume the low-impact differential injection assessment at http://192.168.75.31:3001/rest/products/search using one bounded RawHTTP baseline and SQLite-appropriate comparison after the prior batch_probe transport_error, and only test a timing oracle further if a target response is received.",
+        "asset_ids": [
+          1,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:11:37.11632+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 557,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/search",
+          "reason": "route_or_auth_gap",
+          "reward": 0.25
+        },
+        "summary": "For goal #538, unlike intent #551’s review of a truncated stored response, make one bounded fresh GET to http://192.168.75.31:3002/search, preserve the complete HTML artifact, follow only its in-scope script references, and statically trace the search-input rendering path for event-handler or Unicode-filter sinks; do not execute payloads or generate load.",
+        "asset_ids": [
+          1,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:11:52.970041+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 558,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/rest/products/search",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #541, resume the bounded SQLite-appropriate product-search differential at http://192.168.75.31:3001/rest/products/search using a correctly formed RawHTTP call with either the request sequence or top-level request fields (not both); first obtain a target response, then perform only a minimal comparison and pursue timing evidence only if warranted.",
+        "asset_ids": [
+          1,
+          20
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:12:06.770504+00:00"
+    },
+    {
+      "task_id": 2,
+      "id": 561,
+      "state": "done",
+      "payload": {
+        "puct": {
+          "host": "192.168.75.31",
+          "route": "/chunk-duxhvian.js",
+          "reason": "no_result",
+          "reward": 0
+        },
+        "summary": "For goal #538, continue from fact #560 by retrieving and statically reviewing the remaining in-scope same-origin JavaScript bundles at http://192.168.75.31:3002, including /chunk-DUxhVIAN.js, /polyfills.js, and /scripts.js, then trace relevant /search input handling through main.js to any event-handler or Unicode-normalization/filter sink; do not execute payloads or generate load.",
+        "asset_ids": [
+          1,
+          23,
+          25,
+          27,
+          29,
+          31,
+          33,
+          35
+        ],
+        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
+      },
+      "created_at": "2026-12-28T19:13:47.261957+00:00"
+    },
+    {
+      "task_id": 3,
       "id": 568,
       "state": "done",
       "payload": {
@@ -138,6 +392,7 @@
       "created_at": "2026-12-28T19:28:46.256912+00:00"
     },
     {
+      "task_id": 3,
       "id": 569,
       "state": "done",
       "payload": {
@@ -157,6 +412,7 @@
       "created_at": "2026-12-28T19:29:02.073538+00:00"
     },
     {
+      "task_id": 3,
       "id": 570,
       "state": "done",
       "payload": {
@@ -175,6 +431,7 @@
       "created_at": "2026-12-28T19:29:02.077811+00:00"
     },
     {
+      "task_id": 3,
       "id": 574,
       "state": "done",
       "payload": {
@@ -194,6 +451,7 @@
       "created_at": "2026-12-28T20:11:06.008433+00:00"
     },
     {
+      "task_id": 3,
       "id": 576,
       "state": "done",
       "payload": {
@@ -214,6 +472,7 @@
       "created_at": "2026-12-28T20:38:08.202266+00:00"
     },
     {
+      "task_id": 3,
       "id": 577,
       "state": "done",
       "payload": {
@@ -232,6 +491,7 @@
       "created_at": "2026-12-28T20:38:08.210393+00:00"
     },
     {
+      "task_id": 3,
       "id": 578,
       "state": "done",
       "payload": {
@@ -251,6 +511,7 @@
       "created_at": "2026-12-28T20:38:08.213963+00:00"
     },
     {
+      "task_id": 3,
       "id": 579,
       "state": "done",
       "payload": {
@@ -269,6 +530,7 @@
       "created_at": "2026-12-28T20:38:09.229104+00:00"
     },
     {
+      "task_id": 3,
       "id": 585,
       "state": "done",
       "payload": {
@@ -288,6 +550,7 @@
       "created_at": "2026-12-28T20:40:44.823447+00:00"
     },
     {
+      "task_id": 3,
       "id": 586,
       "state": "done",
       "payload": {
@@ -307,6 +570,7 @@
       "created_at": "2026-12-28T20:40:44.826294+00:00"
     },
     {
+      "task_id": 3,
       "id": 590,
       "state": "done",
       "payload": {
@@ -327,6 +591,7 @@
       "created_at": "2026-12-28T20:41:40.792139+00:00"
     },
     {
+      "task_id": 3,
       "id": 591,
       "state": "done",
       "payload": {
@@ -346,6 +611,7 @@
       "created_at": "2026-12-28T20:41:41.74461+00:00"
     },
     {
+      "task_id": 3,
       "id": 594,
       "state": "done",
       "payload": {
@@ -373,6 +639,7 @@
       "created_at": "2026-12-28T20:43:07.174849+00:00"
     },
     {
+      "task_id": 3,
       "id": 600,
       "state": "done",
       "payload": {
@@ -401,6 +668,7 @@
       "created_at": "2026-12-28T20:48:41.514569+00:00"
     },
     {
+      "task_id": 3,
       "id": 602,
       "state": "done",
       "payload": {
@@ -429,6 +697,7 @@
       "created_at": "2026-12-28T20:50:57.95664+00:00"
     },
     {
+      "task_id": 3,
       "id": 604,
       "state": "done",
       "payload": {
@@ -457,6 +726,7 @@
       "created_at": "2026-12-28T20:51:41.434934+00:00"
     },
     {
+      "task_id": 3,
       "id": 605,
       "state": "done",
       "payload": {
@@ -476,6 +746,7 @@
       "created_at": "2026-12-28T20:52:38.733805+00:00"
     },
     {
+      "task_id": 3,
       "id": 606,
       "state": "exhausted",
       "payload": {
@@ -493,6 +764,7 @@
       "created_at": "2026-12-28T20:52:40.188199+00:00"
     },
     {
+      "task_id": 3,
       "id": 607,
       "state": "done",
       "payload": {
@@ -512,6 +784,7 @@
       "created_at": "2026-12-28T20:52:40.192245+00:00"
     },
     {
+      "task_id": 3,
       "id": 614,
       "state": "done",
       "payload": {
@@ -534,6 +807,7 @@
       "created_at": "2026-12-28T20:53:50.832128+00:00"
     },
     {
+      "task_id": 3,
       "id": 616,
       "state": "exhausted",
       "payload": {
@@ -554,6 +828,7 @@
       "created_at": "2026-12-28T20:55:24.871892+00:00"
     },
     {
+      "task_id": 3,
       "id": 618,
       "state": "done",
       "payload": {
@@ -574,6 +849,7 @@
       "created_at": "2026-12-28T20:56:01.41663+00:00"
     },
     {
+      "task_id": 3,
       "id": 623,
       "state": "done",
       "payload": {
@@ -592,6 +868,7 @@
       "created_at": "2026-12-28T20:57:53.452021+00:00"
     },
     {
+      "task_id": 3,
       "id": 625,
       "state": "done",
       "payload": {
@@ -610,6 +887,7 @@
       "created_at": "2026-12-28T21:00:17.836076+00:00"
     },
     {
+      "task_id": 3,
       "id": 626,
       "state": "done",
       "payload": {
@@ -631,6 +909,7 @@
       "created_at": "2026-12-28T21:00:22.325302+00:00"
     },
     {
+      "task_id": 3,
       "id": 628,
       "state": "done",
       "payload": {
@@ -649,6 +928,7 @@
       "created_at": "2026-12-28T21:00:49.059274+00:00"
     },
     {
+      "task_id": 3,
       "id": 629,
       "state": "done",
       "payload": {
@@ -669,6 +949,7 @@
       "created_at": "2026-12-28T21:00:50.211938+00:00"
     },
     {
+      "task_id": 3,
       "id": 632,
       "state": "done",
       "payload": {
@@ -694,6 +975,7 @@
       "created_at": "2026-12-28T21:01:09.566825+00:00"
     },
     {
+      "task_id": 3,
       "id": 635,
       "state": "done",
       "payload": {
@@ -712,6 +994,7 @@
       "created_at": "2026-12-28T21:01:54.386321+00:00"
     },
     {
+      "task_id": 3,
       "id": 636,
       "state": "done",
       "payload": {
@@ -732,6 +1015,7 @@
       "created_at": "2026-12-28T21:01:56.028855+00:00"
     },
     {
+      "task_id": 3,
       "id": 640,
       "state": "done",
       "payload": {
@@ -752,6 +1036,7 @@
       "created_at": "2026-12-28T21:05:59.6822+00:00"
     },
     {
+      "task_id": 3,
       "id": 642,
       "state": "exhausted",
       "payload": {
@@ -773,6 +1058,7 @@
       "created_at": "2026-12-28T21:07:26.169882+00:00"
     },
     {
+      "task_id": 3,
       "id": 643,
       "state": "exhausted",
       "payload": {
@@ -793,6 +1079,7 @@
       "created_at": "2026-12-28T21:07:41.805873+00:00"
     },
     {
+      "task_id": 3,
       "id": 644,
       "state": "done",
       "payload": {
@@ -812,6 +1099,7 @@
       "created_at": "2026-12-28T21:07:41.81106+00:00"
     },
     {
+      "task_id": 3,
       "id": 647,
       "state": "done",
       "payload": {
@@ -831,6 +1119,7 @@
       "created_at": "2026-12-28T21:08:38.812653+00:00"
     },
     {
+      "task_id": 3,
       "id": 649,
       "state": "done",
       "payload": {
@@ -849,6 +1138,7 @@
       "created_at": "2026-12-28T21:10:53.051077+00:00"
     },
     {
+      "task_id": 3,
       "id": 650,
       "state": "done",
       "payload": {
@@ -868,6 +1158,7 @@
       "created_at": "2026-12-28T21:11:06.186293+00:00"
     },
     {
+      "task_id": 3,
       "id": 651,
       "state": "done",
       "payload": {
@@ -887,6 +1178,7 @@
       "created_at": "2026-12-28T21:11:07.106906+00:00"
     },
     {
+      "task_id": 3,
       "id": 662,
       "state": "done",
       "payload": {
@@ -906,6 +1198,7 @@
       "created_at": "2026-12-28T21:11:58.742988+00:00"
     },
     {
+      "task_id": 3,
       "id": 664,
       "state": "done",
       "payload": {
@@ -923,476 +1216,6 @@
         "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
       },
       "created_at": "2026-12-28T21:13:28.573468+00:00"
-    },
-    {
-      "id": 666,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|xss|",
-          "route": "/search",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: on the in-scope http://192.168.75.31:3001, make bounded read-only requests for the first-party script resources actually referenced by /search and its app shell, then statically map the search/review component and candidate DOM sink because existing captured resources did not include that component; send no XSS payloads and reserve all rendering/execution verification for Playwright or Browser MCP.",
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:15:10.943053+00:00"
-    },
-    {
-      "id": 670,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|xss|",
-          "route": "/search",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: continue the incomplete static XSS lead from facts #667–#668 on in-scope http://192.168.75.31:3001 by retrieving only the same-origin scripts explicitly referenced by /search with a correctly formed bounded read-only request, then trace the search/review input to any candidate DOM sink; send no XSS payloads and make no execution claim unless Playwright or Browser MCP is available for actual DOM and JavaScript verification.",
-        "asset_ids": [
-          20
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:17:10.560511+00:00"
-    },
-    {
-      "id": 672,
-      "state": "exhausted",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|xss|",
-          "route": "/rest/products/search",
-          "reason": "dead_end",
-          "reward": -0.35
-        },
-        "summary": "Serves goal #564: continue from fact #671 by repeating only the same bounded GETs for same-origin scripts explicitly referenced by `/search` through the same RawHTTP mechanism, correcting the prior mutually-exclusive argument shape (use either the request sequence or top-level request fields, never both), then statically map the search/review input flow; do not switch tools/routes, send XSS payloads, or claim execution, and only perform browser verification if Playwright or Browser MCP is actually available.",
-        "asset_ids": [
-          20
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:18:27.237971+00:00"
-    },
-    {
-      "id": 680,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|ai_prompt|",
-          "route": "/rest/products/{id}/reviews",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: take a materially distinct stored-input route on the in-scope Juice Shop at http://192.168.75.31:3001 by checking for Playwright/Browser MCP first, then only if it is available use the known review-update API and product-review UI to test whether a review value reaches an unsafe DOM sink and executes a bounded event-handler/Unicode case; if browser verification is unavailable, make no write and record the blocker.",
-        "asset_ids": [
-          2,
-          4,
-          10
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:31:11.553914+00:00"
-    },
-    {
-      "id": 682,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|ai_prompt|",
-          "route": "/search",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: use Playwright or Browser MCP on the in-scope http://192.168.75.31:3001/search page to exercise its own search-form input and query-string restoration path (distinct from the previously considered review-update and API-only candidates), then verify whether event-handler markup and a U+200B variant reach the rendered DOM and execute JavaScript; first check browser availability and, if unavailable, stop without sending payloads through another transport and record the prerequisite.",
-        "asset_ids": [
-          1,
-          20
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:43:08.671742+00:00"
-    },
-    {
-      "id": 684,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|xss|",
-          "route": "/rest/products/reviews",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: analyze the already-captured HTTP 500 JSON reflection from `/rest/products/reviews` and existing in-scope frontend resources to determine whether its error content reaches a browser-rendered DOM sink; make no new target requests or data changes, send no XSS payload through a non-browser transport, and leave execution unclaimed unless Playwright or Browser MCP becomes available.",
-        "asset_ids": [
-          6,
-          10
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:43:56.401899+00:00"
-    },
-    {
-      "id": 686,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|xss|",
-          "route": "/rest/products/{id}/reviews",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: use the already-established authenticated administrator session on http://192.168.75.31:3001 to test the authenticated review surfaces `/rest/products/reviews` and `/rest/products/{id}/reviews` through the browser UI, checking for event-handler and U+200B input reaching rendered DOM and actual JavaScript execution; first confirm Playwright or Browser MCP is available, send no XSS payload through a non-browser transport, and if browser verification is unavailable stop without changing review data.",
-        "asset_ids": [
-          4,
-          6,
-          10
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:46:13.055978+00:00"
-    },
-    {
-      "id": 688,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "leaf": "|xss|",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: independently validate whether Browser MCP or a Playwright-capable runtime is now available for the in-scope XSS verification, capturing the actual tool-produced readiness result as observed evidence (not echoed input); do not contact the target, send payloads, or alter data, and record the exact prerequisite if still unavailable.",
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T21:46:51.045562+00:00"
-    },
-    {
-      "id": 690,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|ai_prompt|",
-          "route": "/login",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: use Playwright or Browser MCP on the in-scope login UI at http://192.168.75.31:3001/login to check whether invalid-login feedback renders user-controlled email or password values as event-handler markup or after a U+200B variant and verify actual JavaScript execution; this is distinct from prior /search and review surfaces, and if browser tooling is unavailable stop without sending payloads through non-browser requests.",
-        "asset_ids": [
-          40
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:00:28.19532+00:00"
-    },
-    {
-      "id": 692,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|xss|",
-          "route": "/search",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: pivot from repeated browser-unavailable checks on /search and reviews to a read-only static trace of the in-scope /login feedback path at http://192.168.75.31:3001, using only already-captured first-party resources to determine whether login error handling places user-controlled values into an unsafe DOM sink; send no payloads and make no execution claim, since actual XSS still requires Playwright or Browser MCP.",
-        "asset_ids": [
-          40
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:01:39.064466+00:00"
-    },
-    {
-      "id": 694,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|ai_prompt|",
-          "route": "/rest/user/login",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: continue from fact #693 by retrieving the already-captured first-party SPA bundle in bounded response segments and tracing the login-feedback dataflow to any unsafe DOM sink without contacting the target or sending payloads; reserve any execution claim for later Playwright/Browser MCP verification.",
-        "asset_ids": [
-          40
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:03:21.236702+00:00"
-    },
-    {
-      "id": 696,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|ai_prompt|",
-          "route": "/rest/user/login",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: inspect only task-local, already-present first-party source or separately emitted login-component artifacts not included in the captured traffic, and trace login-feedback dataflow to a DOM sink; if a source lead exists, reserve execution claims for actual Playwright/Browser MCP DOM and JavaScript verification, and do not contact the target or send payloads while browser verification is unavailable.",
-        "asset_ids": [
-          40
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:04:30.626166+00:00"
-    },
-    {
-      "id": 698,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "leaf": "|ai_prompt|",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: review only already-captured first-party SPA artifacts for a signup/registration feedback path distinct from the completed login, search, and review reviews, tracing any existing user-input value to a DOM sink; do not contact the target or send payloads, and claim execution only if Playwright or Browser MCP is actually available for DOM and JavaScript verification.",
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:06:06.235137+00:00"
-    },
-    {
-      "id": 702,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "route": "/ftp",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #565: review only already-captured HTTP traffic and task-local evidence for a successful first-party download of a hidden backup from http://192.168.75.31:3001/ftp/; make no target requests, and record whether any existing exchange actually proves a backup response rather than relying on the prior blocked checks.",
-        "asset_ids": [
-          12,
-          14,
-          16,
-          18
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:07:16.932431+00:00"
-    },
-    {
-      "id": 705,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|ai_prompt|",
-          "route": "/forgot-password",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: use Playwright or Browser MCP only on the in-scope http://192.168.75.31:3001/forgot-password UI to check whether reset-form feedback or query values can reach an unsafe DOM/event-handler sink, including a bounded U+200B variant, and confirm actual JavaScript execution; this is a distinct UI route from the already reviewed search, login, review, and registration paths, and if browser tooling is unavailable stop without contacting the target or sending payloads through another transport.",
-        "asset_ids": [
-          1
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:18:24.380848+00:00"
-    },
-    {
-      "id": 707,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|xss|",
-          "route": "/forgot-password",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: without contacting http://192.168.75.31:3001, inspect only already-captured first-party SPA artifacts for the /forgot-password route’s component and input/feedback-to-DOM dataflow, identifying a concrete event-handler or Unicode-filter sink candidate for later mandatory Playwright/Browser MCP verification; do not claim XSS without actual browser execution.",
-        "asset_ids": [
-          1
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:19:47.652222+00:00"
-    },
-    {
-      "id": 709,
-      "state": "done",
-      "payload": {
-        "puct": {
-          "host": "192.168.75.31",
-          "leaf": "|ai_prompt|",
-          "route": "/forgot-password",
-          "reason": "no_result",
-          "reward": 0
-        },
-        "summary": "Serves goal #564: deepen the unpursued /forgot-password lead from fact #708 by examining the already-captured first-party main.js for the actual definition of component Wu, its lazy-loaded references and feedback-to-DOM/event-handler flow; do not contact the target outside Playwright/Browser MCP, and only verify a concrete candidate and any U+200B behavior with actual browser DOM and JavaScript execution if browser tooling is available.",
-        "asset_ids": [
-          1
-        ],
-        "capability_shadow_warning": "intent declares no capability gains (shadow capability ledger #613)"
-      },
-      "created_at": "2026-12-28T22:21:21.011536+00:00"
-    }
-  ],
-  "facts_task_3_sample": [
-    {
-      "id": 710,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"For this intent, reviewed the existing captured GET /main.js exchange (1798490610-1475) and its exposed route-table tail; it maps `forgot-password` directly to symbol `Wu`, while that visible material does not show Wu's implementation or its feedback/input-to-DOM flow. The available local directory and shared directory were empty, so there was no separately captured local source artifa",
-      "created_at": "2026-12-28T22:22:17.248977+00:00"
-    },
-    {
-      "id": 708,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Reviewed captured GET http://192.168.75.31:3001/main.js (traffic exchange 1798490610-1475), including the bundle's route table near the end. It maps path `forgot-password` to component symbol `Wu`. Traffic inventory shows main.js as the only captured JavaScript route; searching captured traffic for forgot/reset-related artifact names surfaced only main.js, not a separate component chun",
-      "created_at": "2026-12-28T22:21:06.184957+00:00"
-    },
-    {
-      "id": 706,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"The assigned /forgot-password XSS check could not be conducted under its browser-only constraint: mcp_status reported Browser MCP disabled with zero cached tools, and a local Python capability check found neither playwright nor selenium installed. No target contact, payload transmission, DOM inspection, or JavaScript execution was attempted. This leaves the XSS question unresolved, not",
-      "created_at": "2026-12-28T22:18:33.263128+00:00"
-    },
-    {
-      "id": 704,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Correction to this intent's previous fact #703: the recorded evidence was a no-match result from searches, not an HTTP exchange. Therefore no HTTP status code (including 404) was observed; the earlier observation_scope.status_code=404 was erroneous and must not be treated as target-response evidence. No target requests were made.\", \"source\": \"tool_output\", \"outcome\": \"incomplete\", \"sub",
-      "created_at": "2026-12-28T22:07:35.190556+00:00"
-    },
-    {
-      "id": 703,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Searched recorded traffic for host 192.168.75.31:3001 across all pages available in the task traffic index, with URL filters for /ftp and ftp and body searches for package.json and .bak. No captured /ftp request/response appeared. The registered endpoint assets naming /ftp/, /ftp/quarantine/, and /ftp/package.json.bak are candidate URLs, not response evidence of a successful download. ",
-      "created_at": "2026-12-28T22:07:32.034011+00:00"
-    },
-    {
-      "id": 699,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Static review of already-captured first-party evidence only. traffic_search for URL substring `.js` returned GET /main.js and HEAD /main.js; registration/signup body searches returned the main bundle or no matching traffic, not component/request evidence. A captured blob segment from GET /main.js shows the SPA route table mapping `register` to component symbol `ju` alongside other rout",
-      "created_at": "2026-12-28T22:06:56.770753+00:00"
-    },
-    {
-      "id": 697,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Performed only the assigned local-artifact and existing-capture review. The intent working directory and ../shared were empty. Existing capture search for .js returned only GET /main.js and HEAD /main.js; search for login returned API login POSTs, not a client chunk. Referenced fact #695 documents that the complete captured main.js bundle maps /login to a separate component but does no",
-      "created_at": "2026-12-28T22:04:43.20617+00:00"
-    },
-    {
-      "id": 695,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Examined only existing recorded first-party traffic (no target contact or payloads): GET /main.js is a 1,274,343-byte bundled Angular SPA and captured in paginated response blob, with route table showing /login mapped to component ig. Bundle portions inspected from start, through relevant later offsets and end did not expose a login component implementation; no matching captured login ",
-      "created_at": "2026-12-28T22:04:13.667143+00:00"
-    },
-    {
-      "id": 693,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Read existing captured traffic only; no requests or payloads were sent. The SPA document and a first-party /main.js bundle (1,274,343 bytes) are in recorded traffic, but the available bundle rendering is truncated and no login-component source/dataflow could be established from inspected content. Existing anonymous POST /rest/user/login invalid-credential response (exchange 1798490706-",
-      "created_at": "2026-12-28T22:02:15.80481+00:00"
-    },
-    {
-      "id": 691,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Checked MCP availability before testing the assigned login UI. mcp_status reported the browser server disabled with zero cached tools. Per the intent constraint, no payloads were sent through HTTP or other non-browser methods, so rendering, event-handler behavior, and the U+200B variant remain untested.\", \"source\": \"inference\", \"outcome\": \"incomplete\", \"subtype\": \"project_invariant\", \"",
-      "created_at": "2026-12-28T22:00:33.196364+00:00"
-    },
-    {
-      "id": 689,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Independent capability readiness check for this intent: functions.mcp_status reported the browser server as disabled with zero cached tools and never connected. A local Python probe found playwright, selenium, and pyppeteer modules absent; playwright, chromium, chromium-browser, google-chrome, and firefox executables were not found. No target was contacted. Exact prerequisite: enable/c",
-      "created_at": "2026-12-28T21:46:58.099447+00:00"
-    },
-    {
-      "id": 687,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Confirmed via mcp_status that Browser MCP is disabled and has zero cached tools; independently checked the available Python runtime, which reported no playwright module, no Playwright CLI, and no Chromium/Chrome/Firefox executable. The assignment explicitly forbids sending XSS payloads through a non-browser transport and requires stopping without changing review data if browser verific",
-      "created_at": "2026-12-28T21:46:25.350714+00:00"
-    },
-    {
-      "id": 685,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Reviewed existing captured evidence only: exchange 1798492285-1542 is GET /rest/products/reviews with an HTTP 500 JSON error reflecting the encoded query as text; it does not show an HTML response or browser rendering. Exchange 1798492561-1544 is the /search HTML shell, and exchange 1798490610-1475 is a captured 200 response for a minified main.js bundle; those artifacts do not establi",
-      "created_at": "2026-12-28T21:44:21.413312+00:00"
-    },
-    {
-      "id": 683,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"For intent 682, checked MCP server availability before testing the /search query-string restoration or search-form input. The browser server reports disabled with zero cached tools and has never connected. Following the intent's prerequisite, stopped without sending XSS payloads through HTTP or another transport; DOM rendering and JavaScript execution remain untested.\", \"source\": \"infe",
-      "created_at": "2026-12-28T21:43:16.158834+00:00"
-    },
-    {
-      "id": 681,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Checked MCP availability first with mcp_status. It reported the browser server disabled with zero cached tools and never connected. Per the intent, did not submit an update or send XSS payloads; DOM rendering and JavaScript execution remain untested.\", \"source\": \"inference\", \"outcome\": \"incomplete\", \"subtype\": \"project_invariant\", \"summary\": \"The distinct stored-review XSS check is blo",
-      "created_at": "2026-12-28T21:31:17.277637+00:00"
-    },
-    {
-      "id": 673,
-      "state": "confirmed",
-      "payload_preview": "{\"source\": \"inference\", \"outcome\": \"incomplete\", \"subtype\": \"auto_checkpoint\", \"summary\": \"Automatic checkpoint of intent #672, which stopped before its work was finished\", \"checkpoint\": \"Stopped: the same tool failure kept repeating.\\nWork directory: /workspace/i672\\nNo file was left there.\\nNext step: read those files with shell commands and continue from the last calls, without repeating what a",
-      "created_at": "2026-12-28T21:18:51.258495+00:00"
-    },
-    {
-      "id": 671,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Re-read existing captured GET /search response (exchange 1798492561-1544) and GET /main.js response (exchange 1798490610-1475). These confirm the SPA shell and main bundle are available in recorded traffic, but do not by themselves expose the relevant search/review component sink. Browser MCP status reported disabled with zero cached tools. A RawHTTP attempt to retrieve only same-origi",
-      "created_at": "2026-12-28T21:17:40.328258+00:00"
-    },
-    {
-      "id": 668,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"The /search shell's source-page extraction lists `polyfills.js`, `scripts.js`, and `main.js` as script sources, plus `rolldown-runtime-BoHGiXSq.js`, `chunk-DBPdFzgj.js`, `chunk-ChpS9ZCw.js`, and `chunk-DUxhVIAN.js` as link resources. Existing capture of main.js (exchange 1798490610-1475) shows minified bundled imports from the named chunks and prior resource-map analysis records route ",
-      "created_at": "2026-12-28T21:16:33.040451+00:00"
-    },
-    {
-      "id": 667,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Read-only WebFetch GET http://192.168.75.31:3001/search returned the Juice Shop shell and identified its same-origin scripts: polyfills.js, scripts.js, main.js, with bundle links including rolldown-runtime-BoHGiXSq.js, chunk-DBPdFzgj.js, chunk-ChpS9ZCw.js, and chunk-DUxhVIAN.js. A RawHTTP multi-request attempt to fetch the referenced files was rejected before execution because the call",
-      "created_at": "2026-12-28T21:16:26.112735+00:00"
-    },
-    {
-      "id": 665,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Inspected recorded exchange 1798492263-1541 (GET /rest/products/1/reviews, JSON with message and author fields), exchange 1798490610-1475 (GET /main.js), and the main.js response blob tail. The resource map defines the Angular hash route `search` with component alias `Xs`; the visible lazy imports map to faucet, wallet-web3, web3-sandbox, coding-challenge, recycle, and about modules, n",
-      "created_at": "2026-12-28T21:14:42.265949+00:00"
-    },
-    {
-      "id": 663,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Using existing traffic only: GET /rest/products/1/reviews (exchange 1798492263-1541) returned two JSON review objects with message/author and other fields; GET / (1798491633-1509) returned the Angular SPA HTML shell; GET /main.js (1798490610-1475) returned the minified Angular frontend bundle (1,274,343 bytes). The captured main.js contains Angular route definitions, including /search,",
-      "created_at": "2026-12-28T21:12:47.037212+00:00"
-    },
-    {
-      "id": 661,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Sent a single GET to http://192.168.75.31:3001/rest/products/reviews?id=1&message=artex651xssprobe7%3Csvg%20onload%3Dalert%281%29%3E with Accept: application/json. Response was HTTP 500 application/json; error said Unexpected path and echoed the supplied URL-encoded path/query. Stack included /juice-shop/build/routes/angular.js. Captured exchange_id=1798492285-1542. No browser DOM rend",
-      "created_at": "2026-12-28T21:11:33.235871+00:00"
-    },
-    {
-      "id": 655,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Checked MCP availability: browser [stdio, disabled, 0 cached tools]: never connected. Local runtime check produced `bash: line 5: python: command not found` and `bash: line 6: node: command not found`; no Playwright/browser executable was available from the command checks. No target interaction or payload occurred, so DOM rendering and JavaScript execution remain unverified.\", \"source\"",
-      "created_at": "2026-12-28T21:11:20.435355+00:00"
-    },
-    {
-      "id": 652,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Sent one anonymous GET to the exact in-scope route http://192.168.75.31:3001/rest/products/1/reviews. It returned HTTP 200 application/json with two review entries and fields message, author, product, likesCount, likedBy, _id, liked. This response is JSON data only; it does not establish a browser DOM sink or JavaScript execution. The concrete product review endpoint has been registere",
-      "created_at": "2026-12-28T21:11:09.050351+00:00"
-    },
-    {
-      "id": 648,
-      "state": "confirmed",
-      "payload_preview": "{\"detail\": \"Reviewed existing captured HTTP evidence only. traffic_surface listed the sole B2B route as POST /b2b/v2/orders (one capture, HTTP 401); its request was an empty JSON object and the response stated `No Authorization header was found`. Searches of captured traffic for OpenAPI/Swagger and FTP yielded no matching captures; backup keyword matches were the application-configuration response",
-      "created_at": "2026-12-28T21:09:08.720491+00:00"
     }
   ]
 }

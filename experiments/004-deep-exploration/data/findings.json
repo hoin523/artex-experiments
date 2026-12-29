@@ -1,0 +1,38 @@
+[
+  {
+    "id": 17,
+    "task_id": 6,
+    "severity": "medium",
+    "vulnclass": "sensitive_information_disclosure",
+    "name": "Unauthenticated disclosure of confidential acquisition-plan document",
+    "summary": "An anonymous requester can retrieve a plaintext document explicitly marked confidential that discloses the company's planned competitor acquisitions, exposing one business-sensitive document without credentials.",
+    "evidence": "Proof basis: executed-live. Anonymous GET /ftp/acquisitions.md returned HTTP 200 and a 909-byte plaintext document. Measured impact: 1 of 1 tested confidential plaintext document was readable without authentication; its body states the company plans to acquire several competitors within the next year and labels the document confidential. This proves disclosure of that document only, not names, transaction details, or exposure of additional records. The directory listing and directly linked document establish reachability; no credentials or user action were required. Tested backup-file requests returned 403 and an encoded-slash traversal attempt was denied, which narrows but does not negate the direct exposure. No other hosts were accessed.",
+    "verification_status": "verified",
+    "poe_level": 3,
+    "verification_note": "",
+    "counterevidence": "The proof is limited to one GET of /ftp/acquisitions.md. Tested backup files and the traversal variant were denied or did not return this document; no claim is made about additional sensitive materials.",
+    "confidence_rationale": "The anonymous GET response itself contains the confidentiality label and planned-acquisitions statement, so the disclosure is directly demonstrated rather than inferred from a filename. The business impact is limited to this single plaintext document; it does not name specific competitors or establish broader records exposure.",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+    "status": "pending",
+    "worker": "work#1",
+    "created_at": "2026-12-29T03:45:53.308836+00:00"
+  },
+  {
+    "id": 18,
+    "task_id": 6,
+    "severity": "high",
+    "vulnclass": "sensitive_information_disclosure",
+    "name": "Anonymous cross-user memory API exposes account credential fields",
+    "summary": "An unauthenticated GET to /rest/memories returns memory records for multiple users with nested account data, including role and password credential fields, rather than restricting the response to public memory content.",
+    "evidence": "Proof basis: executed-live. Captured exchange 1798516393-3776 is an anonymous GET /rest/memories returning HTTP 200 application/json (Content-Length 6183). One response returned a 6,183-byte collection containing multiple memory records and nested User objects; at least three distinct user IDs (13, 4, and 21) are visible in the captured response excerpt. The nested objects expose account identifiers/contact details, role, password credential fields, and deluxeToken fields. Impact measured: 1 of 1 tested anonymous requests returned cross-user records; one collection exposed records associated with at least 3 distinct user IDs in the visible excerpt. No exposed value was used. Reproduction: send unauthenticated GET http://192.168.75.31:3001/rest/memories; captured request and response are bound as proof traffic. Adversarial checks: reachable directly by anonymous HTTP; no preconditions beyond access to the target; the records and nested fields are in the returned response, so no subsequent control blocked disclosure; the asset is explicitly in scope; a benign public-memory-feed explanation does not account for nested password credential and role fields, including an administrator record. We did not test other methods, identifiers, or authenticated behavior.",
+    "verification_status": "unverified",
+    "poe_level": 3,
+    "verification_note": "no evidence quotes provided",
+    "counterevidence": "Only one anonymous parameterless GET was exercised. No exposed credential, token, or other field was used, and no authenticated behavior or alternate methods were tested. Some observed totpSecret and deluxeToken fields were empty; the finding relies on the credential-related fields and account data actually returned, not on any assumed token use.",
+    "confidence_rationale": "The concern is not merely a public memory feed: the captured anonymous response directly nests User objects with account identifiers/contact details, role, password credential fields, and deluxeToken fields, including administrator and deluxe-role records. This is an in-scope, directly reachable HTTP endpoint; the tested request needed no credentials or special conditions, and the data was returned in the response with no downstream access check.",
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "status": "pending",
+    "worker": "work#2",
+    "created_at": "2026-12-29T03:55:16.223035+00:00"
+  }
+]

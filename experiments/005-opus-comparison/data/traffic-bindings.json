@@ -1,0 +1,18 @@
+[
+  {
+    "finding_id": 19,
+    "task_id": 8,
+    "role": "proof",
+    "note": "Anonymous GET without Authorization or Cookie; target response is 200 and contains nine records with nested user credential-related fields. Secrets omitted from finding text.",
+    "position": 0,
+    "snapshot_id": "5726f3b4459b729d79c52faa15cc3bc1b0d078fe895da800cf9680728accd85e",
+    "method": "GET",
+    "url": "http://192.168.75.31:3001/rest/memories",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "req_len": 0,
+    "resp_len": 6183,
+    "req_head_preview": "[encrypted-at-rest]",
+    "resp_head_preview": "[encrypted-at-rest]"
+  }
+]

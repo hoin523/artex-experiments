@@ -1,6 +1,6 @@
 # 실험 #002: OWASP Juice Shop — 세분화 Goal & 토큰 예산 제어 A/B 테스트
 
-> **실행 일시**: 2026-12-29 04:09 ~ 07:37 (KST, 2시간 예약 스냅샷 기준)  
+> **실행 일시**: 2026-12-29 04:09 ~ 14:05 (KST, Task #3 최종 예산 도달 `timeout` 마감)  
 > **구성 작업**: Task #2 (`#002`, 초기 6M 캐시포함 상한으로 5m 43s `timeout`) → Task #3 (`#002-resume`, Linked Task로 이어받음, 유효 토큰 15M 상한)  
 > **사용 모델**: `openai-responses` / **`gpt-6-luna`** (실험 #001과 동일 모델 고정)
 
@@ -77,3 +77,11 @@
 * [🏆 scoreboard.md](scoreboard.md) — Juice Shop 스코어보드 변화 (`9/118` → `10/118`)
 * [💬 prompts.md](prompts.md) — Task #2/#3 입력 프롬프트 및 플래너 인텐트 기록
 * `data/` — 정제된 JSON 원본 (`task-config.json`, `findings.json`, `traffic-bindings.json`, `exploration-summary.json`, `llm-usage.json`, `scoreboard-challenges.json`)
+
+---
+
+## 7. 최종 마감 업데이트 (Task #3 `timeout` 완료)
+
+* Task #3 최종 상태: **`timeout`** (유효 토큰 상한 `15M` 근접 도달 후 안전 종료)
+* 최종 누적 사용량 (Task #2 + #3): 호출 **1,596회** · 입력 **77,575,395** (캐시 90.4%) · 출력 **1,223,013** · 유효 토큰 **15,676,034** (약 **$1.49** 추정)
+* 최종 탐색: Task #3 인텐트 완료 **69개** (exhausted 5), 확인 팩트 **84개**, Goal **2/4 `met`** (`#566`, `#567`) / 2/4 `open` (`#564`, `#565`)
